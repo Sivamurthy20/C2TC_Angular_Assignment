@@ -1,0 +1,31 @@
+<h2>Student Info</h2>
+
+<!-- Interpolation -->
+<p>Name: {{ student.name }}</p>
+<p>Course: {{ student.course }}</p>
+<p>Age: {{ student.age }}</p>
+
+<!-- Property Binding -->
+<p>Fees: <span [innerText]="student.fees"></span></p>
+
+<!-- Pipes -->
+<p>Joining Date: {{ student.joiningDate | date:'mediumDate' }}</p>
+<p>Course Uppercase: {{ student.course | uppercase }}</p>
+<p>Fees (Currency): {{ student.fees | currency:'INR' }}</p>
+
+<!-- Attribute Directive -->
+<p [style.color]="student.isActive ? 'green' : 'red'">
+  Status: {{ student.isActive ? 'Active' : 'Inactive' }}
+</p>
+
+<!-- Event Binding -->
+<button (click)="toggleStatus()">Toggle Status</button>
+
+<!-- Two-way binding -->
+<input [(ngModel)]="student.name" placeholder="Edit Name" />
+<p>Updated Name: {{ student.name }}</p>
+
+<!-- Structural Directive -->
+<div *ngIf="student.isActive">
+  <p>The student is currently active and enrolled.</p>
+</div>
